@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tour Buddy Mobile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>🌍 Tour Buddy</h1>
+        
+        <div id="input-section">
+            <label>Destination</label>
+            <input type="text" id="placeInput" placeholder="e.g. Paris Eiffel Tower">
+            
+            <label>Time of Visit/Departure</label>
+            <input type="datetime-local" id="timeInput">
+            
+            <label>Tickets / Notes</label>
+            <textarea id="ticketInfo" rows="3" placeholder="Entry Gate, Seat Number..."></textarea>
+            
+            <button onclick="addToItinerary()" id="addBtn">Add to My Tour</button>
+            <button onclick="optimizeRoute()" id="routeBtn">Arrange Best Route</button>
+        </div>
+
+        <div id="itinerary-list">
+            <h3>My Schedule</h3>
+            <div id="places-container"></div>
+        </div>
+
+        <div id="photo-gallery">
+            <h3>Sightseeing Photos</h3>
+            <div id="photos"></div>
+        </div>
+    </div>
+
+   // 1. Create the map object
+var myMap = L.map('map-canvas').setView([12.9141, 74.8560], 13);
+
+// 2. This URL is your "Free API Key" equivalent
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(myMap);
+    <script src="app.js"></script>
+</body>
+</html>
